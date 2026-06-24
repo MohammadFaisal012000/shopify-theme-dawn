@@ -1,0 +1,103 @@
+<style>
+    h1{
+      text-align:{{section.settings.text_alignment_product }};
+      font-size:{{section.settings.font_size-f}}px ;
+    }
+</style>
+
+<div class="main-wraper-{{section.id }}">
+    {% if section.settings.product_checkbox == true %}
+      <h1>{{ section.settings.faisal_heading }}</h1>
+    {% endif %}
+    <p>{{ section.settings.faisal_paragraph }}</p>
+    {%if section.settings.faisal_number >0 %}
+        {{section.settings.faisal_number }}
+    {% endif %}
+    <p>
+      {{ section.settings.product_quality_check }}
+    </p>
+</div>
+
+{%schema %}
+ {
+   "name": "faisal-practice",
+   "settings": [
+      {
+        "type": "text",
+        "id": "faisal_heading",
+        "label": "heading",
+      },
+      {
+        "type": "textarea",
+        "id": "faisal_paragraph",
+        "label": "Paragraph",
+        "default":"This is a Paragraph"
+      },
+      {
+        "type": "number",
+        "id": "faisal_number",
+        "label": "Rating",
+        "default":3
+      },
+      {
+        "type": "select",
+        "id": "text_alignment_product",
+        "label": "Text Alignment",
+        "default":"center",
+        "options": [
+            {
+              "label": "Right",
+              "value": "right"
+            },
+            {
+              "label": "Center",
+              "value": "center"
+            },
+            {
+              "label": "left",
+              "value": "left"
+            },
+        ],
+        
+      },
+      {
+        "type": "range",
+        "id": "font_size-f",
+        "label": "Font size Faisal",
+        "min": 1,
+        "max": 101,
+        "step": 1,
+        "default":28,
+        "unit": "px"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_checkbox",
+        "label": "heading Show/Hide",
+        "default":true,
+      },
+      {
+        "type": "radio",
+        "id": "product_quality_check",
+        "label": "Product Quality",
+        "options": [
+          {
+            "value": "good product",
+            "label": "Good Product"
+          },
+          {
+            "value": "low quality",
+            "label": "Low Quality"
+          }
+        ],
+        "default":"good product"
+      }
+   ],
+   "blocks": [],
+   "presets": [
+    {
+      "name": "faisal-practice"
+    }
+   ]
+ }
+{% endschema %}

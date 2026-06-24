@@ -1,0 +1,134 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "custom_collection_products_AN3zeG": {
+      "type": "custom-collection-products",
+      "name": "Custom Colle Products",
+      "settings": {
+        "heading": "Featured Collection",
+        "collection": "gold-back-collection",
+        "products_to_show": 6
+      }
+    },
+    "collection_practice_by_faisal_krbHyr": {
+      "type": "collection-practice-by-faisal",
+      "name": "Collection-List-Fai",
+      "settings": {}
+    },
+    "collection_list_product_f_yET6Lz": {
+      "type": "collection-list-product-f",
+      "blocks": {
+        "collection_list_e9TPE3": {
+          "type": "collection-list",
+          "settings": {
+            "collection_image": "shopify://shop_images/Frame_2.png",
+            "collection": "clothing",
+            "collection_heading": ""
+          }
+        },
+        "collection_list_xgeYQJ": {
+          "type": "collection-list",
+          "settings": {
+            "collection_image": "shopify://shop_images/Frame_2_1.png",
+            "collection": "accessories",
+            "collection_heading": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_list_e9TPE3",
+        "collection_list_xgeYQJ"
+      ],
+      "name": "collection-list-f",
+      "settings": {}
+    },
+    "learning_1_DRe8Lm": {
+      "type": "learning-1",
+      "name": "learn 1",
+      "settings": {
+        "Heading_text_1": "This is my first schema in shopify",
+        "para_impo": "This is my brand story",
+        "lucky_number": 17,
+        "pad_top": 1,
+        "font_size": 30,
+        "text_alignment": "center",
+        "show_heading": false,
+        "heading_radio": "This is good video"
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "",
+        "heading_size": "h1",
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "practice_by_faisal_QWxXL7": {
+      "type": "practice-by-faisal",
+      "name": "faisal-practice",
+      "settings": {
+        "faisal_heading": "This is my heading",
+        "faisal_paragraph": "This is a Mine Paragraph",
+        "faisal_number": 17,
+        "text_alignment_product": "center",
+        "font_size-f": 66,
+        "product_checkbox": true,
+        "product_quality_check": "good product"
+      }
+    },
+    "collection_practice_by_faisal_iN3x39": {
+      "type": "collection-practice-by-faisal",
+      "blocks": {
+        "collection_list_aFM8qz": {
+          "type": "collection-list",
+          "settings": {
+            "collection_title": "This is mine Collection",
+            "collection_of_faisal": "clothing",
+            "url-collection": ""
+          }
+        },
+        "collection_list_GyMV9P": {
+          "type": "collection-list",
+          "settings": {
+            "collection_of_faisal": "accessories",
+            "url-collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_list_aFM8qz",
+        "collection_list_GyMV9P"
+      ],
+      "name": "faisal-collection-hai",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "custom_collection_products_AN3zeG",
+    "collection_practice_by_faisal_krbHyr",
+    "collection_list_product_f_yET6Lz",
+    "learning_1_DRe8Lm",
+    "form",
+    "practice_by_faisal_QWxXL7",
+    "collection_practice_by_faisal_iN3x39"
+  ]
+}

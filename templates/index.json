@@ -1,0 +1,397 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_f_fPh9Mi": {
+      "type": "hero-f",
+      "name": "hero-Section",
+      "settings": {
+        "bg_image": "shopify://shop_images/herobg.png",
+        "bg_image_2": "shopify://shop_images/b2764805684a93ddf7bb5ff453050612188fcdcf.png",
+        "categoryImage_1": "shopify://shop_images/Frame_2.png",
+        "categoryImage_2": "shopify://shop_images/Frame_2_1.png"
+      }
+    },
+    "testimonial_f_dBaUiH": {
+      "type": "testimonial-f",
+      "blocks": {
+        "testimonial_y4UDTC": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Ellipse_1.png",
+            "title": "Proud to wear what I believe in.",
+            "text": "Goldbacks symbolize freedom and honest money. Wearing this merch reminds me what I stand for. The hat fits great and feels premium.",
+            "name": "Rayan"
+          }
+        },
+        "testimonial_r9GKcK": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Ellipse_1.png",
+            "title": "Premium quality and classic design.",
+            "text": "The Goldback crewneck feels like something I’ll own for years, not a season. Timeless, clean, and a perfect way to represent real value principles.",
+            "name": "--Michael K."
+          }
+        },
+        "testimonial_wd88an": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Ellipse_1.png",
+            "title": "Exceptional craftsmanship.",
+            "text": "The stitching, fabric weight, and attention to detail exceeded my expectations. This isn’t fast fashion — it’s quality built to last.",
+            "name": "--Elena M."
+          }
+        },
+        "testimonial_UkD6mE": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Ellipse_1.png",
+            "title": "Proud to wear what I believe in.",
+            "text": "The Goldback crewneck feels like something I’ll own for years, not a season. Timeless, clean, and a perfect way to represent real value principles.",
+            "name": "— James R."
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_y4UDTC",
+        "testimonial_r9GKcK",
+        "testimonial_wd88an",
+        "testimonial_UkD6mE"
+      ],
+      "disabled": true,
+      "name": "Testimonial slider",
+      "settings": {
+        "heading": "What",
+        "heading_accent": "Goldback Supporters Say"
+      }
+    },
+    "image_banner_X6WJ3X": {
+      "type": "image-banner",
+      "blocks": {
+        "text_U43ccj": {
+          "type": "text",
+          "settings": {
+            "text": "Official Goldback® Merchandise Store",
+            "text_style": "body"
+          }
+        },
+        "heading_eDRXrH": {
+          "type": "heading",
+          "settings": {
+            "heading": "Wear the Value of",
+            "heading_size": "hxxl"
+          }
+        },
+        "heading_WXrt69": {
+          "type": "heading",
+          "settings": {
+            "heading": "Sound Money.",
+            "heading_size": "hxxl"
+          }
+        },
+        "text_PDQ7xT": {
+          "type": "text",
+          "settings": {
+            "text": "Gold inspired apparel accessories",
+            "text_style": "body"
+          }
+        },
+        "buttons_bQtdcD": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "SHOP APPAREL",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "SHOP ACCESSORIES",
+            "button_link_2": "shopify://collections/all",
+            "button_style_secondary_2": true
+          }
+        }
+      },
+      "block_order": [
+        "text_U43ccj",
+        "heading_eDRXrH",
+        "heading_WXrt69",
+        "text_PDQ7xT",
+        "buttons_bQtdcD"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".banner__text {color: white;}"
+      ],
+      "name": "t:sections.image-banner.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/d6213bbada345d07b880029649fac9426afd0040.png",
+        "image_overlay_opacity": 40,
+        "image_height": "medium",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": false,
+        "color_scheme": "scheme-8747a5fd-db78-4251-b1fe-74e21920473c",
+        "stack_images_on_mobile": true,
+        "mobile_content_alignment": "center",
+        "show_text_below": true
+      }
+    },
+    "image_banner_3GD4Ce": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_nch4aT": {
+          "type": "heading",
+          "settings": {
+            "heading": "Image banner",
+            "heading_size": "h1"
+          }
+        },
+        "text_UBckdK": {
+          "type": "text",
+          "settings": {
+            "text": "Wear the Value of Sound Money",
+            "text_style": "subtitle"
+          }
+        },
+        "heading_cLNpc9": {
+          "type": "heading",
+          "settings": {
+            "heading": "Image banner",
+            "heading_size": "h1"
+          }
+        },
+        "buttons_xHbhaW": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_style_secondary_1": false,
+            "button_label_2": "Button label",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_nch4aT",
+        "text_UBckdK",
+        "heading_cLNpc9",
+        "buttons_xHbhaW"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".banner__text {color: white !important; font-size: 76px; line-height: 90px;}",
+        ".content-container {background-color: transparent !important;}"
+      ],
+      "name": "t:sections.image-banner.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/herobg.png",
+        "image_overlay_opacity": 20,
+        "image_height": "medium",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": true,
+        "color_scheme": "scheme-8747a5fd-db78-4251-b1fe-74e21920473c",
+        "stack_images_on_mobile": true,
+        "mobile_content_alignment": "center",
+        "show_text_below": true
+      }
+    },
+    "image_banner_rm3PCk": {
+      "type": "image-banner",
+      "blocks": {
+        "text_TtQMcP": {
+          "type": "text",
+          "settings": {
+            "text": "LIMITED EDITION",
+            "text_style": "body"
+          }
+        },
+        "heading_xKd6ex": {
+          "type": "heading",
+          "settings": {
+            "heading": "Goldback Merch",
+            "heading_size": "hxl"
+          }
+        },
+        "text_4eB4Ww": {
+          "type": "text",
+          "settings": {
+            "text": "Small batch releases. Once sold out, they are gone.",
+            "text_style": "body"
+          }
+        },
+        "buttons_ULM3pJ": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "JOIN DROP LIST",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "SHOP NOW",
+            "button_link_2": "shopify://collections/all",
+            "button_style_secondary_2": true
+          }
+        }
+      },
+      "block_order": [
+        "text_TtQMcP",
+        "heading_xKd6ex",
+        "text_4eB4Ww",
+        "buttons_ULM3pJ"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".banner__content {padding: 40px 200px !important;}",
+        ".banner__text {color: white;}",
+        ".banner__buttons,.banner__buttons a {background-color: transparent;}"
+      ],
+      "name": "t:sections.image-banner.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/b2764805684a93ddf7bb5ff453050612188fcdcf.png",
+        "image_overlay_opacity": 10,
+        "image_height": "medium",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": true,
+        "color_scheme": "scheme-b1935a82-eaef-4758-8161-d55d1fc691e2",
+        "stack_images_on_mobile": true,
+        "mobile_content_alignment": "center",
+        "show_text_below": true
+      }
+    },
+    "collection_list_jW8QPx": {
+      "type": "collection-list",
+      "blocks": {
+        "featured_collection_Ty6Fjw": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "clothing"
+          }
+        },
+        "featured_collection_dEVHMn": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "accessories"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_Ty6Fjw",
+        "featured_collection_dEVHMn"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 767px) {h3 {font-size: 32px !important; line-height: 140% !important; margin-top: 0px; } p {margin-bottom: 10px; }}"
+      ],
+      "name": "t:sections.collection-list.presets.name",
+      "settings": {
+        "title": "Collections",
+        "heading_size": "h1",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "color_scheme": "",
+        "show_view_all": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "testimonial_f_RB7TkD": {
+      "type": "testimonial-f",
+      "blocks": {
+        "testimonial_peVRj4": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Ellipse_1.png",
+            "title": "Premium quality",
+            "text": "The Goldback crewneck feels like something I’ll own for years, not a season. Timeless, clean, and a perfect way to represent real value principles.",
+            "name": "Jack Rayan"
+          }
+        },
+        "testimonial_APtexE": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/fe292936fe67cc02a05f2ed0da2ddcb81a2b4bd4_d16cda28-0ddc-4f47-8548-7e1f1452e869.png",
+            "title": "Camera Classic Design",
+            "text": "The Brown Color Camera Look Beautiful and Features of camera great.",
+            "name": "Faisa;"
+          }
+        },
+        "testimonial_zrfY7g": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/d5f15b0b4c37f424685297ec5721d49eb5a68706_8da410ae-8bd0-4aa7-9452-9f23d2168910.png",
+            "title": "Premium and Classic Camera",
+            "text": "This Camera is used for Black and white image and click greate images with best quality and price is very cheap.",
+            "name": "James Bond"
+          }
+        },
+        "testimonial_aU4yKt": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Ellipse_1.png",
+            "title": "Premium quality and classic design.",
+            "text": "The Goldback crewneck feels like something I’ll own for years, not a season. Timeless, clean, and a perfect way to represent real value principles.",
+            "name": "James R."
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_peVRj4",
+        "testimonial_APtexE",
+        "testimonial_zrfY7g",
+        "testimonial_aU4yKt"
+      ],
+      "custom_css": [
+        ".gb-testimonial-wrapper {padding-bottom: 0px !important;}",
+        "@media screen and (max-width: 767px) {.gb-testimonial-wrapper {padding-top: 50px !important; } h2 {margin-bottom: 40px !important; padding-left: 20px; padding-right: 20px; line-height: 35px !important; }}"
+      ],
+      "name": "Testimonial slider",
+      "settings": {
+        "heading": "What",
+        "heading_accent": "Goldback Supporters Say"
+      }
+    },
+    "custom_collection_products_rHzzRx": {
+      "type": "custom-collection-products",
+      "custom_css": [
+        "@media screen and (max-width: 767px) {.custom-collection-section {padding-top: 20px !important; } .section-heading {padding-top: 0px !important; } h2 {font-size: 32px; line-height: 140%; margin-bottom: 30px; }}"
+      ],
+      "name": "Custom Colle Products",
+      "settings": {
+        "heading": "Featured Products",
+        "collection": "gold-back-collection",
+        "products_to_show": 6
+      }
+    },
+    "font_picker_section_jjTX6C": {
+      "type": "font-picker-section",
+      "name": "Font Picker Section",
+      "settings": {
+        "heading_font": "alegreya_sans_n4",
+        "para_font": "caveat_n4",
+        "font_size": 45,
+        "font_weights": "600",
+        "heading_color": "#869348"
+      }
+    }
+  },
+  "order": [
+    "hero_f_fPh9Mi",
+    "testimonial_f_dBaUiH",
+    "image_banner_X6WJ3X",
+    "image_banner_3GD4Ce",
+    "image_banner_rm3PCk",
+    "collection_list_jW8QPx",
+    "testimonial_f_RB7TkD",
+    "custom_collection_products_rHzzRx",
+    "font_picker_section_jjTX6C"
+  ]
+}

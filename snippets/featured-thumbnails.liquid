@@ -1,0 +1,268 @@
+<script src="{{ 'slick.js' | asset_url }}" async></script>
+{{ 'slick.css' | asset_url | stylesheet_tag }}
+{{ 'slick-theme.css' | asset_url | stylesheet_tag }}
+
+
+
+<style>
+  .slick-prev:before, .slick-next:before{
+    color:#000;
+  }
+  .slick-prev:hover, .slick-prev:focus, .slick-next:hover, .slick-next:focus {
+    color: transparent;
+    outline: none;
+    background: #ffffffbf;
+}
+.slick-next, .slick-prev {
+    right: 25px;
+    background: #fff;
+    border-radius: 100px;
+    height: 40px;
+    width: 40px;
+      box-shadow: 0px 0px 18px #0000002b;
+    }
+  .slick-next {
+    right: 25px;
+    }
+  .slick-prev {
+    left: 25px;
+        z-index: 999;
+}
+.slick-slide img {
+    width: 100%;
+}
+  .slick-initialized .slick-slide{
+    margin:10px;
+  }
+.slideshow-item p{
+  margin:0px;
+}
+</style>
+
+
+<div class="container">
+  <div class="carousel-main">
+  {% for media in product.media %}
+    {% if media.media_type == 'image' %}
+      <div class="carousel-cell" data-media-id="{{ media.id }}">
+        <img src="{{ media | image_url: width: 1200 }}" width="" height="">
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>
+
+<div class="carousel-nav">
+  {% for media in product.media %}
+    {% if media.media_type == 'image' %}
+      <div class="carousel-cell" data-media-id="{{ media.id }}">
+        <img src="{{ media | image_url:width: 300 }}" width="" height="">
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>
+
+</div>
+
+{% comment %} <script>
+ $('.carousel-main').slick({
+  slidesToShow: 1,
+  slidesToScroll: 1,
+  arrows: true,
+  fade: true,
+  asNavFor: '.carousel-nav',
+   lazyLoad: 'progressive',
+    adaptiveHeight: true
+});
+$('.carousel-nav').slick({
+  slidesToShow: 3,
+  slidesToScroll: 1,
+  asNavFor: '.carousel-main',
+  arrows: true,
+  centerMode: true,
+  focusOnSelect: true,
+  lazyLoad: 'progressive',
+   adaptiveHeight: true,
+  responsive: [
+    {
+      breakpoint: 1024,
+      settings: {
+        slidesToShow: 3,
+        slidesToScroll: 3,
+        infinite: true,
+        dots: true
+      }
+    },
+    {
+      breakpoint: 600,
+      settings: {
+        slidesToShow: 2,
+        slidesToScroll: 2
+      }
+    },
+    {
+      breakpoint: 480,
+      settings: {
+        slidesToShow: 2,
+        slidesToScroll:2
+      }
+    }
+  ]
+});
+		
+</script> {% endcomment %}
+
+{% comment %} <script>
+$(document).ready(function(){
+
+  $('.carousel-main').slick({
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrows: true,
+    fade: false,
+    asNavFor: '.carousel-nav'
+  });
+
+  $('.carousel-nav').slick({
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    asNavFor: '.carousel-main',
+    focusOnSelect: true,
+    centerMode: false
+  });
+
+});
+</script>
+
+<script>
+$('.carousel-nav').on('click', '.slick-slide', function(){
+   console.log('Thumbnail Clicked');
+});
+</script>
+
+<script>
+document.addEventListener('change', function(e){
+
+  if(e.target.name && e.target.name.includes('options')){
+    
+    setTimeout(function(){
+
+      const selectedVariant = document.querySelector('[name="id"]');
+
+      if(!selectedVariant) return;
+
+      const variantId = selectedVariant.value;
+
+      fetch(window.location.pathname + '.js')
+      .then(res => res.json())
+      .then(product => {
+
+        const variant = product.variants.find(
+          v => v.id == variantId
+        );
+
+        if(!variant || !variant.featured_image) return;
+
+        const imageId = variant.featured_image.id;
+
+        $('.carousel-main .carousel-cell').each(function(index){
+
+          if($(this).data('image-id') == imageId){
+
+            $('.carousel-main').slick(
+              'slickGoTo',
+              index
+            );
+
+          }
+
+        });
+
+      });
+
+    },300);
+
+  }
+
+});
+</script> {% endcomment %}
+
+<script>
+$(document).ready(function () {
+
+  $('.carousel-main').slick({
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrows: true,
+    asNavFor: '.carousel-nav'
+  });
+
+  $('.carousel-nav').slick({
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    asNavFor: '.carousel-main',
+    focusOnSelect: true
+  });
+
+});
+</script>
+
+<script id="ProductJson" type="application/json">
+  {{ product | json }}
+</script>
+
+<script>
+document.addEventListener('change', function () {
+
+  setTimeout(function () {
+
+    const variantInput =
+      document.querySelector('input[name="id"], select[name="id"]');
+
+    if (!variantInput) return;
+
+    const variantId = Number(variantInput.value);
+
+    const productData = JSON.parse(
+      document.getElementById('ProductJson').textContent
+    );
+
+    const variant = productData.variants.find(
+      v => v.id === variantId
+    );
+
+    if (!variant || !variant.featured_media) return;
+
+    const mediaId = variant.featured_media.id;
+
+    $('.carousel-main .carousel-cell').each(function(index){
+
+      if (
+        Number($(this).attr('data-media-id')) === Number(mediaId)
+      ) {
+        $('.carousel-main').slick('slickGoTo', index-1);
+      }
+
+    });
+
+  }, 200);
+
+});
+</script>
+
+<script>
+document.addEventListener('variant:change', function(event) {
+  console.log('Variant Changed', event.detail);
+});
+</script>
+<script id="ProductJson" type="application/json">
+  {{ product | json }}
+</script>
+<style>
+    .carousel-nav .slick-slide{
+  cursor:pointer;
+}
+
+.carousel-nav img{
+  pointer-events:none;
+}
+</style>

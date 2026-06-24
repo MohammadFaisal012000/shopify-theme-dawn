@@ -1,0 +1,416 @@
+{% comment %}
+  Uniw Coupons Slider Section
+  - Infinite slider with autoplay, arrows, shimmer
+  - Copy Code works via event delegation (works with cloned slides)
+  - All classes prefixed: uniw-
+{% endcomment %}
+
+<section
+  id="uniw-discount-{{ section.id }}"
+  class="uniw-discount-section {% if section.settings.enable_shimmer %}uniw-shimmer-on{% endif %}"
+  data-uniw-coupons
+  data-section-id="{{ section.id }}"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-interval="{{ section.settings.autoplay_interval }}"
+>
+  {% assign has_heading = section.settings.heading | strip | size %}
+  {% if has_heading > 0 %}
+    <h2 class="uniw-section-title">{{ section.settings.heading }}</h2>
+  {% endif %}
+
+  <div class="uniw-slider">
+    {% if section.settings.show_arrows %}
+      <button class="uniw-nav uniw-prev" aria-label="Previous">‹</button>
+    {% endif %}
+    <div class="uniw-viewport">
+      <div class="uniw-track">
+        {% for block in section.blocks %}
+          <div class="uniw-coupon-card" {{ block.shopify_attributes }}>
+            <div class="uniw-card-content">
+              {% if block.settings.brand_logo != blank %}
+                {{ block.settings.brand_logo | image_url: width: 200 | image_tag: alt: block.settings.brand_alt, class: 'uniw-brand-logo', loading: 'lazy' }}
+              {% else %}
+                <div class="uniw-brand-logo" style="height:22px; display:flex; align-items:center; color:#999;">{{ block.settings.brand_alt | default: 'Brand' }}</div>
+              {% endif %}
+
+              <h3 class="uniw-offer-title">{{ block.settings.offer_title }}</h3>
+
+              <div class="uniw-offer-details">
+                {{ block.settings.offer_details }}
+                {% if block.settings.details_link != blank %}
+                  <a href="{{ block.settings.details_link }}" class="uniw-link">see details</a>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="uniw-code-section">
+              <span class="uniw-code">{{ block.settings.coupon_code }}</span>
+              <button class="uniw-copy-btn" data-code="{{ block.settings.coupon_code }}">
+                {{ block.settings.copy_label | default: 'Copy Code' }}
+              </button>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% if section.settings.show_arrows %}
+      <button class="uniw-nav uniw-next" aria-label="Next">›</button>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  /* Scoped variables so each instance can be styled independently */
+  #uniw-discount-{{ section.id }} {
+    --uniw-accent: {{ section.settings.accent_color }};
+    --uniw-title: {{ section.settings.title_color }};
+    --uniw-card-bg: {{ section.settings.card_bg }};
+    --uniw-card-border: {{ section.settings.card_border }};
+    --uniw-code-bg: {{ section.settings.code_bg }};
+    --uniw-copy: {{ section.settings.copy_color }};
+    --uniw-copied: {{ section.settings.copied_color }};
+    --uniw-card-width: {{ section.settings.card_width }}px;
+    --uniw-gap: {{ section.settings.gap }}px;
+  }
+
+  #uniw-discount-{{ section.id }}.uniw-discount-section {
+    max-width: 980px;
+    margin: 3rem auto;
+    color: var(--uniw-title);
+    padding: 0 1rem;
+  }
+  #uniw-discount-{{ section.id }} .uniw-section-title {
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    text-align: left;
+    position: relative;
+    padding-bottom: 0.5rem;
+    color: var(--uniw-title);
+  }
+  #uniw-discount-{{ section.id }} .uniw-section-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 3px; width: 70px;
+    background-color: var(--uniw-accent);
+    border-radius: 2px;
+    animation: uniw-slide-in-{{ section.id }} 1s ease forwards;
+  }
+
+  /* Slider layout */
+  #uniw-discount-{{ section.id }} .uniw-slider { position: relative; user-select: none; }
+  #uniw-discount-{{ section.id }} .uniw-viewport { overflow: hidden; }
+  #uniw-discount-{{ section.id }} .uniw-track {
+    display: flex;
+    gap: var(--uniw-gap);
+    will-change: transform;
+    transition: transform 0.45s ease;
+  }
+
+  /* Cards */
+  #uniw-discount-{{ section.id }} .uniw-coupon-card {
+    flex: 0 0 var(--uniw-card-width);
+    background: var(--uniw-card-bg);
+    border: 1px solid var(--uniw-card-border);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: uniw-fade-slide-up-{{ section.id }} 0.8s ease both;
+  }
+  #uniw-discount-{{ section.id }} .uniw-coupon-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  }
+  #uniw-discount-{{ section.id }} .uniw-card-content { padding: 1rem; }
+  #uniw-discount-{{ section.id }} .uniw-brand-logo { margin-bottom: 0.7rem; display: block; }
+  #uniw-discount-{{ section.id }} .uniw-offer-title {
+    font-size: 23px;
+    font-weight: 600;
+    color: #1d1d1d;
+    margin: 0.3rem 0;
+  }
+  #uniw-discount-{{ section.id }} .uniw-offer-details {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 0;
+    line-height: 1.4;
+  }
+  #uniw-discount-{{ section.id }} .uniw-offer-details p { margin: 0; }
+  #uniw-discount-{{ section.id }} .uniw-link {
+    color: var(--uniw-accent);
+    font-weight: 500;
+    text-decoration: none;
+    margin-left: 4px;
+  }
+  #uniw-discount-{{ section.id }} .uniw-link:hover { text-decoration: underline; }
+
+  /* Code strip + shimmer */
+  #uniw-discount-{{ section.id }} .uniw-code-section {
+    position: relative;
+    border-top: 1px dashed var(--uniw-card-border);
+    padding: 0.9rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--uniw-code-bg);
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  #uniw-discount-{{ section.id }}.uniw-shimmer-on .uniw-code-section::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -40%;
+    width: 40%; height: 100%;
+    background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.9) 50%, transparent 100%);
+    transform: translateX(0);
+    animation: uniw-shimmer-{{ section.id }} 2.4s linear infinite;
+    pointer-events: none;
+  }
+  #uniw-discount-{{ section.id }} .uniw-code {
+    font-weight: 600; color: #222; letter-spacing: 0.4px;
+  }
+  #uniw-discount-{{ section.id }} .uniw-copy-btn {
+    background: none; border: none; color: var(--uniw-copy);
+    font-weight: 600; cursor: pointer; padding: 0;
+    transition: color 0.3s, transform 0.2s;
+  }
+  #uniw-discount-{{ section.id }} .uniw-copy-btn:hover {
+    text-decoration: underline; transform: scale(1.05);
+  }
+  #uniw-discount-{{ section.id }} .uniw-copied {
+    color: var(--uniw-copied) !important;
+    animation: uniw-pulse-{{ section.id }} 0.8s ease;
+  }
+  #uniw-discount-{{ section.id }} .uniw-code-section.uniw-copied-bg::before { display: none; }
+
+  /* Nav buttons */
+  #uniw-discount-{{ section.id }} .uniw-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 36px; height: 36px; border: none; border-radius: 50%;
+    background: #ffffffcc; box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    color: #333; font-size: 20px; display: grid; place-items: center;
+    cursor: pointer; z-index: 2; transition: background 0.2s, transform 0.2s;
+  }
+  #uniw-discount-{{ section.id }} .uniw-prev { left: -16px; }
+  #uniw-discount-{{ section.id }} .uniw-next { right: -12px; }
+  #uniw-discount-{{ section.id }} .uniw-nav:hover { background: #fff; transform: translateY(-50%) scale(1.05); }
+  #uniw-discount-{{ section.id }} .uniw-next { animation: uniw-bounce-h-{{ section.id }} 1.6s ease-in-out infinite; }
+  #uniw-discount-{{ section.id }} .uniw-prev { animation: uniw-bounce-h-{{ section.id }} 1.6s ease-in-out infinite reverse; }
+
+  /* Animations (scoped to section id to avoid collisions) */
+  @keyframes uniw-fade-slide-up-{{ section.id }} { 0% {opacity:0; transform: translateY(15px);} 100% {opacity:1; transform: translateY(0);} }
+  @keyframes uniw-pulse-{{ section.id }} { 0% { box-shadow: 0 0 0 rgba(0, 200, 0, 0.2);} 50%{ box-shadow: 0 0 10px rgba(0, 200, 0, 0.35);} 100%{ box-shadow: 0 0 0 rgba(0, 200, 0, 0);} }
+  @keyframes uniw-slide-in-{{ section.id }} { from { width: 0; } to { width: 70px; } }
+  @keyframes uniw-shimmer-{{ section.id }} { 0% { transform: translateX(-120%);} 100%{ transform: translateX(220%);} }
+  @keyframes uniw-bounce-h-{{ section.id }} { 0%,100% { transform: translateY(-50%) translateX(0);} 50% { transform: translateY(-50%) translateX(4px);} }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    #uniw-discount-{{ section.id }} .uniw-track,
+    #uniw-discount-{{ section.id }} .uniw-coupon-card,
+    #uniw-discount-{{ section.id }} .uniw-next,
+    #uniw-discount-{{ section.id }} .uniw-prev,
+    #uniw-discount-{{ section.id }} .uniw-code-section::before {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    const sectionEl = document.getElementById('uniw-discount-{{ section.id }}');
+    if (!sectionEl) return;
+
+    // COPY (event delegation within this section)
+    sectionEl.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.uniw-copy-btn');
+      if (!btn || !sectionEl.contains(btn)) return;
+
+      const code = btn.getAttribute('data-code') || btn.previousElementSibling?.textContent?.trim() || '';
+      const codeSection = btn.closest('.uniw-code-section');
+
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch (err) {
+        // Fallback for older browsers or blocked context
+        const input = document.createElement('input');
+        input.value = code;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        input.remove();
+      }
+
+      const originalLabel = btn.dataset.originalLabel || btn.textContent;
+      btn.dataset.originalLabel = originalLabel;
+
+      btn.textContent = 'Copied!';
+      btn.classList.add('uniw-copied');
+      codeSection.classList.add('uniw-copied-bg');
+
+      setTimeout(() => {
+        btn.textContent = originalLabel;
+        btn.classList.remove('uniw-copied');
+        codeSection.classList.remove('uniw-copied-bg');
+      }, 1300);
+    });
+
+    // SLIDER (infinite, autoplay, arrows) — per section instance
+    const viewport = sectionEl.querySelector('.uniw-viewport');
+    const track = sectionEl.querySelector('.uniw-track');
+    const prevBtn = sectionEl.querySelector('.uniw-prev');
+    const nextBtn = sectionEl.querySelector('.uniw-next');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!viewport || !track) return;
+
+    const originals = Array.from(track.children);
+    const count = originals.length;
+
+    // If 0 or 1 slide, disable slider behaviors
+    if (count <= 1) {
+      if (prevBtn) prevBtn.style.display = 'none';
+      if (nextBtn) nextBtn.style.display = 'none';
+      return;
+    }
+
+    // Clone slides on both ends for seamless loop
+    originals.forEach(s => track.appendChild(s.cloneNode(true)));
+    originals.slice().reverse().forEach(s => track.insertBefore(s.cloneNode(true), track.firstChild));
+
+    let allSlides = Array.from(track.children);
+    let currentIndex = count; // first original slide index
+
+    function getOffset(i) {
+      // distance from first slide (includes gap)
+      return allSlides[i].offsetLeft - allSlides[0].offsetLeft;
+    }
+    function goTo(i, animate = true) {
+      currentIndex = i;
+      track.style.transition = animate ? 'transform 0.45s ease' : 'none';
+      const x = getOffset(i);
+      track.style.transform = `translateX(${-x}px)`;
+    }
+    track.addEventListener('transitionend', () => {
+      if (currentIndex >= count * 2) {
+        goTo(currentIndex - count, false);
+      } else if (currentIndex < count) {
+        goTo(currentIndex + count, false);
+      }
+    });
+
+    function init() {
+      allSlides = Array.from(track.children);
+      goTo(currentIndex, false);
+    }
+    init();
+    window.addEventListener('resize', () => goTo(currentIndex, false));
+
+    // Controls
+    const next = () => goTo(currentIndex + 1, true);
+    const prev = () => goTo(currentIndex - 1, true);
+    if (nextBtn) nextBtn.addEventListener('click', next);
+    if (prevBtn) prevBtn.addEventListener('click', prev);
+
+    // Autoplay
+    const autoplay = sectionEl.dataset.autoplay === 'true';
+    const interval = parseInt(sectionEl.dataset.interval, 10) || 2500;
+    let timer;
+    const start = () => {
+      if (!autoplay || prefersReduced) return;
+      stop();
+      timer = setInterval(next, interval);
+    };
+    const stop = () => timer && clearInterval(timer);
+    start();
+
+    // Pause on hover/focus/visibility
+    [viewport, prevBtn, nextBtn].forEach(el => {
+      if (!el) return;
+      el.addEventListener('mouseenter', stop);
+      el.addEventListener('mouseleave', start);
+      el.addEventListener('focusin', stop);
+      el.addEventListener('focusout', start);
+    });
+    document.addEventListener('visibilitychange', () => {
+      document.hidden ? stop() : start();
+    });
+  })();
+
+document.addEventListener('DOMContentLoaded', function() {
+  var append_id = document.getElementById('{{ section.settings.append_id }}');
+  var content_data = document.getElementById("uniw-discount-{{ section.id }}");
+
+  console.log(append_id, content_data);
+
+  if (append_id && content_data) {
+    append_id.appendChild(content_data);
+    console.log('✅ Content appended successfully');
+  } else {
+    console.warn('⚠️ Element not found. Check append_id or content_data IDs.');
+  }
+});
+
+</script>
+
+{% schema %}
+{
+  "name": "Uniw Coupons Slider",
+  "settings": [
+    
+    { "type": "text", "id": "append_id", "label": "Append Id", "default": "coupan_code" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Coupons" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "title_color", "label": "Title color", "default": "#222222" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#d81b60" },
+    { "type": "color", "id": "card_bg", "label": "Card background", "default": "#ffffff" },
+    { "type": "color", "id": "card_border", "label": "Card border", "default": "#dddddd" },
+    { "type": "color", "id": "code_bg", "label": "Code strip background", "default": "#fafafa" },
+    { "type": "color", "id": "copy_color", "label": "Copy button color", "default": "#b3165a" },
+    { "type": "color", "id": "copied_color", "label": "Copied state color", "default": "#16a34a" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "card_width", "label": "Slide width (px)", "min": 240, "max": 360, "step": 10, "default": 300 },
+    { "type": "range", "id": "gap", "label": "Gap between slides (px)", "min": 0, "max": 24, "step": 1, "default": 16 },
+
+    { "type": "header", "content": "Behavior" },
+    { "type": "checkbox", "id": "show_arrows", "label": "Show arrows", "default": true },
+    { "type": "checkbox", "id": "enable_shimmer", "label": "Enable shimmer animation on code strip", "default": true },
+    { "type": "checkbox", "id": "autoplay", "label": "Autoplay", "default": true },
+    { "type": "range", "id": "autoplay_interval", "label": "Autoplay interval (ms)", "min": 1500, "max": 6000, "step": 100, "default": 2500 }
+  ],
+  "blocks": [
+    {
+      "type": "coupon",
+      "name": "Coupon",
+      "settings": [
+        { "type": "image_picker", "id": "brand_logo", "label": "Brand logo" },
+        { "type": "text", "id": "brand_alt", "label": "Logo alt text", "default": "Brand" },
+        { "type": "text", "id": "offer_title", "label": "Offer title", "default": "Extra 20% off" },
+        { "type": "richtext", "id": "offer_details", "label": "Offer details", "default": "<p>Extra 20% off upto ₹250 on a minimum order…</p>" },
+        { "type": "url", "id": "details_link", "label": "See details link" },
+        { "type": "text", "id": "coupon_code", "label": "Coupon code", "default": "SAVE20" },
+        { "type": "text", "id": "copy_label", "label": "Copy button label", "default": "Copy Code" }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Uniw Coupons Slider",
+      "category": "Promotional",
+      "blocks": [
+        { "type": "coupon" },
+        { "type": "coupon" },
+        { "type": "coupon" }
+      ]
+    }
+  ]
+}
+{% endschema %}

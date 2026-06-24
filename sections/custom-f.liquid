@@ -1,0 +1,67 @@
+<div>
+    {{ section.settings.title1 }}
+    {{ section.settings.para }}
+</div>
+
+{% schema %}
+  {
+    "name": "custom-f",
+    "tag": "section",
+    "class": "mySection",
+    "limit": 2,
+    "settings": [
+      {
+        "type": "header",
+        "content": "Group 1"
+      },
+        {
+           "type": "text",
+           "id": "title1",
+           "label": "Title",
+           "default":"I am heading"
+        },
+        {
+          "type": "textarea",
+          "id": "para",
+          "label": "Paragraph",
+          "default":"I am Paragraph"
+        },
+      {
+        "type": "header",
+        "content": "Group 2"
+      },
+        {
+           "type": "text",
+           "id": "title2",
+           "label": "Title",
+           "default":"I am heading"
+        },
+        {
+          "type": "textarea",
+          "id": "para2",
+          "label": "Paragraph",
+          "default":"I am Paragraph"
+        },
+      {
+        "type": "header",
+        "content": "Group 3"
+      },
+        {
+           "type": "text",
+           "id": "title3",
+           "label": "Title",
+           "default":"I am heading"
+        },
+        {
+          "type": "textarea",
+          "id": "para3",
+          "label": "Paragraph",
+          "default":"I am Paragraph"
+        },
+    ]    
+    ,"presets": [
+        {"name": "custom-f"}
+    ]
+  }
+
+{% endschema %}

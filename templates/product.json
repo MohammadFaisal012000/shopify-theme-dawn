@@ -1,0 +1,241 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "custom_liquid_kkD4XD": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div id=\"coupon-code\"></div>"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "collapsible_tab_BbjpTh": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Specification",
+            "icon": "none",
+            "content": "<p>{{ product.metafields.custom.specification | metafield_tag }}</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_RptVyW": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping And Return",
+            "icon": "none",
+            "content": "<p>{{ product.metafields.custom.shipping_and_return | metafield_tag }}</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_7tcXmw": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Supports",
+            "icon": "none",
+            "content": "<p>{{ product.metafields.custom.support | metafield_tag }}</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_8rEtr6": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Warranty",
+            "icon": "none",
+            "content": "<p>{{ product.metafields.custom.warranty | metafield_tag }}</p>",
+            "page": ""
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "custom_liquid_kkD4XD",
+        "description",
+        "collapsible_tab_BbjpTh",
+        "collapsible_tab_RptVyW",
+        "collapsible_tab_7tcXmw",
+        "collapsible_tab_8rEtr6",
+        "share"
+      ],
+      "custom_css": [
+        "img {object-fit: contain; width: 400px; height: 300px;}"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "small",
+        "constrain_to_viewport": true,
+        "media_fit": "cover",
+        "gallery_layout": "stacked",
+        "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 100,
+        "padding_bottom": 12
+      }
+    },
+    "coupon_code_3nGepr": {
+      "type": "coupon_code",
+      "blocks": {
+        "coupon_XXDyH4": {
+          "type": "coupon",
+          "settings": {
+            "brand_alt": "Puma",
+            "offer_title": "Extra 10% off",
+            "offer_details": "<p>Extra 10% off upto ₹150 on a minimum order…</p>",
+            "details_link": "",
+            "coupon_code": "SAVE10",
+            "copy_label": "Copy Code"
+          }
+        },
+        "coupon_c84pXH": {
+          "type": "coupon",
+          "settings": {
+            "brand_alt": "Nike",
+            "offer_title": "Extra 20% off",
+            "offer_details": "<p>Extra 20% off upto ₹250 on a minimum order…</p>",
+            "details_link": "",
+            "coupon_code": "SAVE20",
+            "copy_label": "Copy Code"
+          }
+        },
+        "coupon_gXLCR8": {
+          "type": "coupon",
+          "settings": {
+            "brand_alt": "HRX",
+            "offer_title": "Extra 30% off",
+            "offer_details": "<p>Extra 20% off upto ₹350 on a minimum order…</p>",
+            "details_link": "",
+            "coupon_code": "SAVE30",
+            "copy_label": "Copy Code"
+          }
+        }
+      },
+      "block_order": [
+        "coupon_XXDyH4",
+        "coupon_c84pXH",
+        "coupon_gXLCR8"
+      ],
+      "name": "Uniw Coupons Slider",
+      "settings": {
+        "append_id": "coupon-code",
+        "heading": "Coupons",
+        "title_color": "#222222",
+        "accent_color": "#d81b60",
+        "card_bg": "#ffffff",
+        "card_border": "#dddddd",
+        "code_bg": "#fafafa",
+        "copy_color": "#b3165a",
+        "copied_color": "#16a34a",
+        "card_width": 300,
+        "gap": 16,
+        "show_arrows": true,
+        "enable_shimmer": true,
+        "autoplay": true,
+        "autoplay_interval": 2500
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "1781679434675c7b46": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_aA4nYw": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": true,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_aA4nYw"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "coupon_code_3nGepr",
+    "related-products",
+    "1781679434675c7b46"
+  ]
+}

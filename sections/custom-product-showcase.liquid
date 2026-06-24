@@ -1,0 +1,105 @@
+{% schema %}
+{
+  "name": "Custom Product Showcase",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Select product"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "A Screen-Free Camera for Real-Life Adventures"
+    }
+  ],
+  "presets": [
+    { "name": "Custom Product Showcase" }
+  ]
+}
+{% endschema %}
+
+{% assign product = section.settings.product %}
+{% if product %}
+
+<section class="campfire-section" data-section-id="{{ section.id }}">
+  <div class="campfire-wrapper">
+
+    <!-- LEFT : GALLERY -->
+    <div class="campfire-gallery">
+
+      <div class="campfire-main-image">
+        <img
+          id="MainImage-{{ section.id }}"
+          src="{{ product.selected_or_first_available_variant.featured_image | image_url: width: 900 }}"
+          alt="{{ product.title }}"
+          width="" height=""
+        >
+      </div>
+
+      <!-- Thumbnails from product.images -->
+      <div class="campfire-thumbnails">
+        {% for image in product.images %}
+          <button
+            class="thumb {% if image == product.selected_or_first_available_variant.featured_image %}active{% endif %}"
+            data-image="{{ image | image_url: width: 900 }}"
+          >
+            <img src="{{ image | image_url: width: 120 }}" alt="" width="" height="">
+          </button>
+        {% endfor %}
+      </div>
+
+    </div>
+
+    <!-- RIGHT : INFO -->
+    <div class="campfire-info">
+
+      <h2 class="title">{{ product.title }}</h2>
+      <p class="subtitle">{{ section.settings.subtitle }}</p>
+
+      <p class="price" id="Price-{{ section.id }}">
+        {{ product.selected_or_first_available_variant.price | money }}
+      </p>
+
+      <!-- COLOR VARIANTS (AUTO – no hardcoded name) -->
+      {% if product.variants.size > 1 %}
+      <div class="variants">
+        <span class="label">Available in:</span>
+        <div class="variant-list">
+          {% for variant in product.variants %}
+            {% assign color = variant.option1 %}
+            <button
+              class="variant-btn {% if variant == product.selected_or_first_available_variant %}active{% endif %}"
+              data-variant-id="{{ variant.id }}"
+              data-price="{{ variant.price | money }}"
+              data-image="{{ variant.featured_image | image_url: width: 900 }}"
+            >
+              {{ color }}
+            </button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- ADD TO CART -->
+      <form method="post" action="/cart/add">
+        <input
+          type="hidden"
+          name="id"
+          id="VariantInput-{{ section.id }}"
+          value="{{ product.selected_or_first_available_variant.id }}"
+        >
+        <button class="add-to-cart">ADD TO CART</button>
+      </form>
+
+      <div class="description">
+        {{ product.description }}
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+{% endif %}

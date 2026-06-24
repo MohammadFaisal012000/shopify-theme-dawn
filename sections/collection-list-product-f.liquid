@@ -1,0 +1,181 @@
+<style>
+   .collection-list-container-{{ section.id }}{
+    display:flex;
+    gap:40px;
+    justify-content:center;
+    align-items:flex-start;
+    background:#000;
+    padding:40px;
+}
+
+.collection-link-{{ section.id }}{
+    width:50%;
+    text-decoration:none;
+    display:block;
+}
+
+.collection-image-{{ section.id }}{
+    width:100%;
+    display:block;
+    object-fit:cover;
+}
+
+.collection-content-{{ section.id }}{
+    text-align:center;
+    padding:25px 15px;
+    background:#000;
+}
+
+.collection-content-{{ section.id }} h3{
+    color:#d4af37;
+    font-size:42px;
+    line-height:1.2;
+    margin:0 0 10px;
+    font-family:serif;
+    font-weight:600;
+}
+
+.collection-content-{{ section.id }} p{
+    color:#ffffff;
+    font-size:18px;
+    margin:0;
+    line-height:1.6;
+}
+
+.collection-link-{{ section.id }}:hover img{
+    opacity:.9;
+    transition:.3s;
+}
+
+
+
+/* Tablet */
+
+@media(max-width:991px){
+
+    .collection-list-container-{{ section.id }}{
+        gap:20px;
+        padding:20px;
+    }
+
+    .collection-content-{{ section.id }} h3{
+        font-size:32px;
+    }
+
+    .collection-content-{{ section.id }} p{
+        font-size:16px;
+    }
+}
+
+/* Mobile */
+
+@media(max-width:767px){
+
+    .collection-list-container-{{ section.id }}{
+        flex-direction:column;
+        padding:15px;
+        gap:30px;
+    }
+
+    .collection-link-{{ section.id }}{
+        width:100%;
+    }
+
+    .collection-content-{{ section.id }} h3{
+        font-size:28px;
+    }
+
+    .collection-content-{{ section.id }} p{
+        font-size:15px;
+    }
+}
+</style>
+
+<div class="collection-list-container-{{ section.id }}">
+    {% comment %} {% for block in section.blocks %}
+   <a class="collection-link-{{ section.id }}" href="{{ block.settings.collection_link }}">
+    <img class="collection-image-{{ section.id }}" src="{{ block.settings.collection_image | img_url:'' }}" >
+    <div class="collection-content-{{ section.id }}">
+        <h3>{{ block.settings.collection_heading }}</h3>
+        <p>{{ block.settings.collection_description }}</p>
+    </div>
+   </a>
+{% endfor %} {% endcomment %}
+ {% comment %} <div>
+  {% for block in section.blocks %}
+
+  <h2 class="collection-heading-{{ section.id }}" style="color:white;">
+    {{ block.settings.collection_heading }}
+  </h2>
+  {% comment %} <h2 class="collection-heading-{{ section.id }}" style="color:white;">
+    {{ block.settings.collection_heading }}
+  </h2> {% endcomment %}
+  {% endfor %}
+ </div> {% endcomment %}
+ {% for block in section.blocks %}
+
+  {% assign collection = collections[block.settings.collection] %}
+
+  <a class="collection-link-{{ section.id }}" href="{{ collection.url }}">
+    <img
+      class="collection-image-{{ section.id }}"
+      src="{{ block.settings.collection_image | img_url: 'master' }}" width="" height=""
+    >
+
+    <div class="collection-content-{{ section.id }}">
+      <h3 class="product-collection-title">{{ collection.title }}</h3>
+      <p>{{ collection.description | strip_html | truncate: 80 }}</p>
+    </div>
+
+  </a>
+
+{% endfor %}
+</div>
+
+{% comment %} {
+              "type": "url",
+              "id": "collection_link",
+              "label": "Select Collection"
+            }, {% endcomment %}
+            
+           
+{% comment %} {
+              "type": "textarea",
+              "id": "collection_description",
+              "label": "Collection Description"
+            } {% endcomment %}
+{% schema %}
+  {
+    "name": "collection-list-f",
+    "settings": [],
+    "blocks": [
+        {
+          "type": "collection-list",
+          "name":"collection",
+          "settings": [
+            {
+              "type": "image_picker",
+              "id": "collection_image",
+              "label": "Select Image"
+            },
+            
+            {
+              "type": "collection",
+              "id": "collection",
+              "label": "Select Collection"
+            },{
+              "type": "text",
+              "id": "collection_heading",
+              "label": "Collection Heading"
+            },
+          ]
+        }
+    ],
+    "presets": [
+        {
+          "name": "collection-list-f"
+        }
+    ]
+  }
+
+{% endschema %}

@@ -1,0 +1,118 @@
+<style>
+    h1{
+       padding-top: {{ section.settings.pad_top }}px;
+       font-size:{{ section.settings.font_size }}px;
+    }
+</style>
+
+<div class="width_text">
+    {{ section.settings.heading_radio }}
+    {% if section.settings.show_heading == true %}
+    <h1 style="text-align:{{ section.settings.text_alignment }};">
+       {{ section.settings.Heading_text_1 }}
+    </h1>
+    {% endif %}
+    <p>
+        {{ section.settings.para_impo }}
+    </p>
+    {% comment %} if the number comes in zero and less than we will hide this using the tag {% endcomment %}
+     {% if section.settings.lucky_number >0 %}
+       {{ section.settings.lucky_number }}
+     {% endif %}
+    
+</div>
+{% comment %} schema is very important it make it dynamic {% endcomment %}
+{% comment %} preset is very important because it shows in theme where we get section and add in pages {% endcomment %}
+{% comment %} type , id and label all are imjportant type- text shows this is text and id is important we attached with the help of id {% endcomment %}
+{% schema %}
+{
+"name": "learn 1",
+"settings": [
+    {
+      "type": "text",
+      "id": "Heading_text_1",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "para_impo",
+      "label": "paragraph faisal",
+      "default":"This is my brand story"
+    },
+    {
+       "type":"number",
+       "id": "lucky_number",
+       "label": "Important Numbers",
+       "default":29
+    },
+    {
+    "type": "range",
+    "id": "pad_top",
+    "label": "Padding Top",
+    "min": 1,
+    "max": 101,
+    "unit": "px",
+    "default":20,
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font-Size",
+      "min": 1,
+      "max": 101,
+      "unit": "px",
+      "default":20,
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Heading alignment",
+      "options": [
+        {
+        "value": "left",
+        "label": "Left Align"
+        },
+        {
+        "value": "center",
+        "label": "Center Align"
+        },
+        {
+        "value": "right",
+        "label": "Right Align"
+        },
+      ],
+      "default":"center"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show Heading",
+      "default":false
+    },
+    {
+      "type": "radio",
+      "id": "heading_radio",
+      "label": "Radio",
+      "options": [
+        {
+           "value": "This is good video",
+           "label": "Good"
+        },
+        {
+           "value": "This is bad video",
+           "label": "Bad"
+        }
+      ]
+    }
+],
+"blocks": [],
+
+"presets": [
+    {
+      "name":"learn 1"
+    }
+],
+
+}
+
+{% endschema %}

@@ -1,0 +1,109 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "1764162613b4ea790c": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_2953d78_ejUUpP": {
+          "type": "ai_gen_block_2953d78",
+          "disabled": true,
+          "settings": {
+            "logo": "shopify://shop_images/Goldback-LogoVector-ExportFile-Singular-01_1.png",
+            "logo_width": 110,
+            "show_search": true,
+            "show_email": true,
+            "email_address": "contact@example.com",
+            "show_button": true,
+            "button_text": "English",
+            "button_link": "",
+            "show_mobile_menu": true,
+            "background_color": "#ffffff",
+            "icon_color": "#fddd3b",
+            "button_background": "#ffffff",
+            "button_text_color": "#000000",
+            "padding_vertical": 20,
+            "padding_horizontal": 20,
+            "icon_size": 24,
+            "icon_spacing": 16,
+            "button_padding_vertical": 10,
+            "button_padding_horizontal": 20,
+            "button_font_size": 14,
+            "button_border_radius": 4
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_2953d78_ejUUpP"
+      ],
+      "settings": {}
+    },
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-bar-0": {
+          "type": "announcement",
+          "disabled": true,
+          "settings": {
+            "text": "Welcome to our store",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement-bar-0"
+      ],
+      "settings": {
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "color_scheme": "scheme-1",
+        "show_line_separator": true,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "header": {
+      "type": "header",
+      "custom_css": [
+        ".header {background-color: transparent; margin-bottom: -100px;}",
+        ".header__icon span{color: #fddd3b;}",
+        ".header a {color: #fddd3b; font-size: 16px;}",
+        ".header__active-menu-item,.icon-search,.icon-caret {color: #fddd3b;}",
+        ".disclosure button span {color: #fddd3b !important;}",
+        "@media screen and(max-width:767px) {.header {background-color: transparent; margin-bottom: -100px; }}"
+      ],
+      "settings": {
+        "logo_position": "middle-left",
+        "mobile_logo_position": "left",
+        "menu": "main-menu",
+        "menu_type_desktop": "mega",
+        "sticky_header_type": "none",
+        "show_line_separator": true,
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "enable_customer_avatar": true,
+        "margin_bottom": 0,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    }
+  },
+  "order": [
+    "1764162613b4ea790c",
+    "announcement-bar",
+    "header"
+  ]
+}

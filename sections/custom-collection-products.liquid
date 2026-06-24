@@ -1,0 +1,357 @@
+<section class="custom-collection-section">
+
+  {% if section.settings.heading != blank %}
+    <h2 class="section-heading">
+      {{ section.settings.heading }}
+    </h2>
+  {% endif %}
+
+  {% assign collection = collections[section.settings.collection] %}
+
+  <div class="custom-products-grid">
+
+    {% for product in collection.products limit: section.settings.products_to_show %}
+
+      <div class="custom-product-card">
+
+        <!-- Product Image -->
+        <a href="{{ product.url }}" class="product-image-wrapper">
+
+          {% if product.featured_image %}
+            <img
+              src="{{ product.featured_image | image_url: width: 1000 }}"
+              alt="{{ product.title | escape }}"
+              loading="lazy"
+              class="product-image"
+              width=""
+              height=""
+            />
+          {% endif %}
+
+        </a>
+
+        <!-- Add To Cart Hover Button -->
+        <div class="floating-cart">
+
+          {% form 'product', product %}
+
+            <input
+              type="hidden"
+              name="id"
+              value="{{ product.selected_or_first_available_variant.id }}"
+            >
+
+            <button
+              type="submit"
+              class="cart-hover-btn"
+              {% unless product.available %}
+                disabled
+              {% endunless %}
+            >
+
+              <span class="cart-text">
+                {% if product.available %}
+                  Add To Cart
+                {% else %}
+                  Sold Out
+                {% endif %}
+              </span>
+
+              <img class="cart-icon"
+                src="https://cdn.shopify.com/s/files/1/0696/1446/9282/files/ShoppingBagOpen_1.png?v=1781010981"
+                width=""
+                height=""
+                alt="cart"
+              />
+
+            </button>
+
+          {% endform %}
+
+        </div>
+
+        <div class="title-price-product">
+            <!-- Product Title -->
+            <h3 class="product-title">
+              {% comment %} <a href="{{ product.url }}">
+                {{ product.title }}
+              </a> {% endcomment %}
+               <a href="{{ product.url }}">
+    {{ product.title | truncate: 35 }}
+  </a>
+            </h3>
+
+            <!-- Product Price -->
+            <div class="product-price">
+              {{ product.price | money }}
+            </div>
+        </div>
+
+        <!-- Buy Now -->
+        {% form 'product', product %}
+
+          <input
+            type="hidden"
+            name="id"
+            value="{{ product.selected_or_first_available_variant.id }}"
+          >
+
+          <button
+            type="submit"
+            class="buy-now-btn"
+            {% unless product.available %}
+              disabled
+            {% endunless %}
+          >
+            BUY NOW
+          </button>
+
+        {% endform %}
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+</section>
+
+<style>
+
+.custom-collection-section{
+  padding:60px 20px;
+  max-width:1260px;
+  margin:0px auto;
+}
+
+.section-heading{
+  text-align:center;
+  margin-bottom:80px;
+  font-size:60px;
+  line-height:100%;
+  letter-spacing:-3%;
+  font-weight:500;
+}
+
+.custom-products-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+
+.custom-product-card{
+  position:relative;
+}
+
+.product-image-wrapper{
+  display:flex;
+  justify-content:center;
+  align-items:center;  
+  {% comment %} display:block; {% endcomment %}
+  background:#f3f3f3;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  width:100%;
+  height:390px;
+}
+
+.product-image{
+  width:auto;
+  height:auto; 
+  object-fit:cover;
+  padding:50px;
+  transition:.3s;
+}
+
+.custom-product-card:hover .product-image{
+  transform:scale(1.03);
+}
+
+.floating-cart{
+  position:absolute;
+  left:15px;
+  top:63%;
+  z-index:5;
+}
+
+.cart-hover-btn{
+  width:45px;
+  height:40px;
+  border:1px solid transparent;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.cart-text{
+  white-space:nowrap;
+  opacity:0;
+  width:0;
+  transition:.3s;
+  font-size:14px;
+  line-height:100%;
+  font-weight:500;
+  color:#1E2020;
+}
+
+.cart-icon{
+    margin-left:-7px;
+}
+
+.cart-hover-btn:hover{
+  width:150px;
+  padding:0 15px;
+  background:white;
+}
+
+.cart-hover-btn:hover .cart-text{
+  opacity:1;
+  width:auto;
+}
+
+.title-price-product{
+    gap:10px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.product-title{
+  margin-top:20px;
+  font-size:18px;
+  line-height:1;
+  
+}
+
+.product-title a{
+  text-decoration:none;
+  color:#1E2020;
+  font-weight:500;
+}
+
+.product-price{
+  margin-top:-10px;
+  color:#DA9900;
+  font-size:14px;
+  line-height:100%;
+  font-weight:500;
+}
+
+.buy-now-btn{
+  margin-top:20px;
+  border:1px solid #000;
+  background:#fff;
+  padding:12px 30px;
+  cursor:pointer;
+  transition:.3s;
+  font-size:16px;
+  font-weight:500;
+  color:#1E2020;
+}
+
+.buy-now-btn:hover{
+  background:#DA9900;
+  color:#1E2020;
+  border:1px solid #DA9900;
+}
+
+@media(max-width:991px){
+
+  .custom-products-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:767px){
+
+    .section-heading{
+  margin-bottom:60px;
+  font-size:40px;
+  line-height:100%;
+}
+
+  .custom-products-grid{
+    display:flex;
+    flex-direction:column;
+  }
+  .product-image-wrapper{
+    width:100%;
+    height:360px;
+  }
+
+  .floating-cart{
+     left:10px;
+     top:62%;
+   }
+
+  .product-image{
+    padding:10px;
+  }
+
+  .title-price-product{
+    max-height:120px;
+    height:auto;
+  }
+
+.product-title{
+  text-align:center;  
+  font-size:18px;
+}
+
+.product-title a{
+  text-align:center;
+}
+
+.product-price{
+    text-align:center;
+}
+
+.shopify-product-form{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  
+}
+
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Custom Colle Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured Products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products To Show",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Colle Products"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,197 @@
+{% comment %} <style>
+    .collection-container-{{ section.id }}{
+       display:flex;
+       flex-wrap:wrap;
+       gap:20px;
+       justify-content:center;
+       align-items:center;
+    }
+    .collection-link-{{ section.id }}{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      text-decoration:none;
+    }
+    .collection-title-{{ section.id }}{
+      z-index:10;
+      font-size:32px;
+      font-weight:600;
+      line-height:100%;
+      text-transform:capitalize;
+    }
+    .collection-image-{{ section.id }}{
+       z-index:-2;
+       border-radius:10px;
+    }
+    .collection-description-{{ section.id }}{
+      font-size:16px;
+      line-height:18px;
+      color:black;
+   }
+</style>
+
+<div class="collection-container-{{ section.id }}">
+   {% comment %} <div class="collection-inner-{{ section.id }}"> {% endcomment %}
+    {% for block in section.blocks %}
+       <a class="collection-link-{{ section.id }}" href="{{ block.settings.collection_url1 }}">
+         <img class="collection-image-{{ section.id }}" src="{{ block.settings.collection_image_pick | image_url }}" 
+            width="400" height="400"/>
+         <h3 class="collection-title-{{ section.id }}">{{ block.settings.collection.title }}</h3>
+         <p class="collection-description-{{ section.id }}">{{ block.settings.collection.description }}</p>
+        </a>
+       
+       {% endfor %}
+   {% comment %} </div> {% endcomment %}
+</div>
+
+{% schema %}
+{
+ "name": "collection-List-Fasial",
+ "settings": [],
+ "blocks": [
+    {
+      "type": "collection-list",
+      "name":"Collection List",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "collection_image_pick",
+          "label": "Image Picker"
+        },
+        {
+           "type": "url",
+           "id": "collection_url1",
+           "label": "select Collection"
+        },
+        {
+  "type": "collection",
+  "id": "collection",
+  "label": "Select Collection"
+}
+      ]
+    }
+ ],
+ "presets": [
+    {
+       "name": "Collection-List-Fai"
+    }
+ ]
+}
+
+{% endschema %} {% endcomment %}
+
+{% comment %} <div class="collection-container-{{ section.id }}">
+   {% comment %} {% for block in section.setting %} {% endcomment %}
+   {% comment %} <div>
+      <img class="collection-image-{{ section.id }}" src="{{ section.settings.collection_of_shopify.image | img_url }} " width="" height="">
+      <h3>{{ section.settings.collection_of_shopify.title }}</h3>
+      <p>{{ section.settings.collection_of_shopify.description }}</p>
+   </div> {% endcomment %}
+{% comment %} {% endfor %} {% endcomment %}
+   <div class="inner-container-{{ section.id }}">
+     {% for block in section.blocks %}
+        {% comment %} {% for collection in block.settings.faisal_collections_list %} {% endcomment %}
+        {% for collection in block.settings.faisal_collections_list %}
+            <img class="image-{{ section.id }}" src="{{ collection.image | img_url }}" width="" height="">
+            <h3>{{ collection.title }}</h3>
+            <p>{{ collection.description }}</p>
+        {% endfor %}
+     {% endfor %}
+   </div>
+</div>
+{% comment %} {
+     "type": "collection",
+     "id": "collection_of_shopify",
+     "label": "Collection Now"
+   } {% endcomment %}
+
+{% schema %}
+{
+"name": "Collection List of Faisal",
+"settings": [
+   
+],
+"blocks": [
+   {
+     "type": "collection-list",
+      "name":"collection-list",
+      "settings": [
+         {
+           "type": "collection_list",
+            "id": "faisal_collections_list",
+            "label": "Faisal Collection List"
+         }
+      ]
+   }
+],
+"presets": [
+   {
+     "name": "Collection List of Faisal"
+   }
+]
+}
+
+{% endschema %} {% endcomment %}
+ {% comment %} {% if section.blocks.settings.faisal_image.image!="" %}
+<img src="{{ section.blocks.settings.faisal_image.image | img_url }}" width="" height="">
+{% endif %} {% endcomment %}
+ <div>
+   <h2>
+      {{ section.settings.collection_title }}
+   </h2>
+ </div>
+<div>
+   
+   {% for block in section.blocks %}
+      
+      <a class="url-{{section.id }}" href="{{ block.settings.collection_of_faisal.url }}">
+        <img class="image-{{ section.id }}" src="{{ block.settings.collection_of_faisal.image | img_url }}" width="" height="">
+     </a>
+     <h3>{{ block.settings.collection_of_faisal.title }}</h3>
+     <p>{{ block.settings.collection_of_faisal.description }}</p>
+   {% endfor %}
+</div>
+
+
+{% schema %}
+{
+  "name": "faisal-collection-hai",
+  "settings": [
+   {
+     "type": "text",
+     "id": "collection_title",
+     "label": "Collection Title",
+     "default":"Clothing Collection"
+   },
+  ],
+  "blocks": [
+    {
+      "type": "collection-list",
+      "name":"collection-by-faisal",
+      "settings": [
+         
+         {
+            "type": "collection",
+            "id": "collection_of_faisal",
+            "label": "collection of faisal"
+         },
+         {
+            "type": "url",
+            "id": "url-collection",
+            "label": "Collection Url"
+         },
+         {
+           "type": "image_picker",
+           "id": "faisal_image",
+           "label": "Image Pick By faisal"
+         }
+      ]
+    }
+  ],
+  "presets": [
+   {
+      "name": "faisal-collection-hai"
+   }
+  ]
+}
+{% endschema %}

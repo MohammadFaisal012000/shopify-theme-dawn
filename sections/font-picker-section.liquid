@@ -1,0 +1,99 @@
+{%- liquid
+    assign heading_font=section.settings.heading_font 
+-%}
+{%- liquid
+    assign para_font=section.settings.para_font 
+    assign font_size=section.settings.font_size
+    assign font_weights=section.settings.font_weights
+    assign heading_color=section.settings.heading_color
+-%}
+
+ <style>
+    {{ heading_font | font_face }}
+    {{ para_font | font_face }}
+    .font-section h1{
+       font-family:{{ heading_font.family }},{{ heading_font.fallback_families }};
+       font-size:{{ font_size }}px;
+       font-weight:{{ font_weights }};
+       color:{{ heading_color }};
+    }
+    .font-section p{
+       font-family:{{ para_font.family }},{{ heading_font.fallback_families }}
+    }
+ </style>
+
+
+<div class="font-section">
+    <h1>
+        This is my font family in shopify
+    </h1>
+    <p>
+        This is mine paragraph font family
+    </p>
+</div>
+
+{% schema %}
+  {
+    "name": "Font Picker",
+    "settings": [
+        {
+           "type": "font_picker",
+           "id": "heading_font",
+           "label": "Heading Font",
+           "default":"helvetica_n4"
+        },
+        {
+          "type": "font_picker",
+          "id": "para_font",
+          "label": "Paragraph Font",
+          "default":"helvetica_n4"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "label": "Font Size",
+          "min": 10,
+          "max": 101,
+          "unit": "px",
+          "step": 1,
+          "default":25
+        },
+        {
+            "type": "select",
+            "id": "font_weights",
+            "label": "Font Weight",
+            "default":"500",
+            "options": [
+                {
+                  "value": "400",
+                  "label": "Normal"
+                },
+                {
+                   "value": "500",
+                   "label": "Medium"
+                },
+                {
+                   "value": "600",
+                   "label": "Semibold"
+                },
+                {
+                   "value": "700",
+                   "label": "Bold"
+                }
+            ]
+        },
+        {
+          "type": "color",
+          "id": "heading_color",
+          "label": "Heading color",
+          "placeholder": "Default"
+        }
+    ],
+    "blocks": [],
+    "presets": [
+        {
+           "name": "Font Picker Section",
+        }
+    ]
+  }
+{% endschema %}
